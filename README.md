@@ -42,7 +42,7 @@ Criar uma plataforma mobile para que os usuários possam registrar movimentaçõ
 
 **Frameworks:**
 
-- Web: React Native com expo
+- Mobile: React Native com expo
 - Back-End: Spring Boot
 
 **Controladores de versão**: Git e Github
