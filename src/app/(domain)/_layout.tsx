@@ -1,15 +1,22 @@
 import { Tabs } from "expo-router";
 import { Image } from "react-native";
+import type { ColorValue } from "react-native";
 
 import { ICONS } from "@/utils/ui";
 import FlowwerTabBar from "@/components/ui/FlowwerTabBar";
 
-const icon = (source: number) =>
-  ({ focused }: { focused: boolean }) => (
+interface tabBarIconOptions { 
+  focused: boolean; 
+  color: ColorValue;
+  size: number;
+}
+
+const icon = (source: number) => 
+  ({ size }: tabBarIconOptions) => (
     <Image
       source={source}
       resizeMode="contain"
-      style={{ width: focused ? 30 : 28, height: focused ? 30 : 28 }}
+      style={{ width: size }}
     />
   )
 
