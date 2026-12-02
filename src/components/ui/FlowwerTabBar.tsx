@@ -4,8 +4,10 @@ import type { BottomTabBarProps } from '@react-navigation/bottom-tabs'
 import { useRouter } from 'expo-router'
 import { Pressable, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useMemo } from 'react'
 
 import { COLORS } from '@/utils/ui'
+import createStyles from './FlowwerTabBar.styles'
 import ScallopEdge from './ScallopEdge'
 
 const hrefFor = (name: string): Href =>
@@ -15,14 +17,13 @@ export default function FlowwerTabBar({ state, descriptors }: BottomTabBarProps)
   const router = useRouter()
   const { bottom } = useSafeAreaInsets()
 
+  const styles = useMemo(() => createStyles(bottom), [bottom])
+
   return (
     <View style={{ backgroundColor: COLORS.beige }}>
       <ScallopEdge color={COLORS.lightgreen} />
 
-      <View 
-        className="flex-row items-center" 
-        style={{ paddingBottom: bottom, paddingTop: 8, minHeight: 72 }}
-      >
+      <View style={styles.pages}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
           const focused = state.index === index
@@ -33,25 +34,13 @@ export default function FlowwerTabBar({ state, descriptors }: BottomTabBarProps)
               onPress={() => router.navigate(hrefFor(route.name))}
               accessibilityLabel={options.title ?? route.name}
               accessibilityState={{ selected: focused }}
-              className="flex-1 items-center justify-center"
+              style={styles.pagePressable}
             >
-              <View
-                className="items-center justify-center rounded-full"
-                style={{
-                  width: focused ? 60 : 48,
-                  height: focused ? 60 : 48,
-                  backgroundColor: focused ? COLORS.pink : 'transparent',
-                  transform: [{ translateY: focused ? -8 : 0 }],
-                  ...(focused && {
-                    shadowColor: COLORS.pink,
-                    shadowOpacity: 0.5,
-                    shadowRadius: 12,
-                    shadowOffset: { width: 0, height: 6 },
-                    elevation: 6,
-                  }),
-                }}
-              >
-                {options.tabBarIcon?.({ focused, color: '', size: 28 })}
+              <View style={[
+                styles.pageView,
+                focused && styles.pageViewFocused,
+              ]}>
+                {options.tabBarIcon?.({ focused, color: '', size: 32 })}
               </View>
             </Pressable>
           )
@@ -60,3 +49,4 @@ export default function FlowwerTabBar({ state, descriptors }: BottomTabBarProps)
     </View>
   )
 }
+
