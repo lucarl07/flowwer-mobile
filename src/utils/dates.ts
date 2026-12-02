@@ -8,8 +8,12 @@ export type ISODate = string & { readonly __brand: 'ISODate' }
 export type Timestamp = string & { readonly __brand: 'Timestamp' }
 
 /**
- * Converte "yyyy-MM-dd" (data de movimentação) em Date local à meia-noite.
- * Estrito: qualquer outro formato retorna null.
+ * Converte uma data de tipo string em Date local à meia-noite.
+ *
+ * @param {ISODate | string} input - Data em formato "yyyy-MM-dd".
+ *
+ * @returns {Date | null} - Date caso a entrada for uma string no formato
+ * acima, e null em qualquer outro formato.
  */
 export const parseISODate = (input: ISODate | string): Date | null => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input)) return null

@@ -1,4 +1,7 @@
+/** Número inteiro, representando dinheiro como centavos de real brasileiro (ex.: 'R$ 102,03' == 10203 Centavos) */
 export type Centavos = number & { readonly __brand: 'Centavos' }
+
+/** Número real, representando dinheiro como reais brasileiros (ex.: 'R$ 102,03' == 102.03 Reais) */
 export type Reais = number & { readonly __brand: 'Reais' }
 
 /**
