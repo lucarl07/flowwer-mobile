@@ -2,13 +2,13 @@ import { StyleSheet, Text, View } from "react-native";
 
 import Card from "./Card";
 import { COLORS } from "../../utils/ui";
-import { formatCurrency } from "../../utils/format";
+import { formatCurrency, Reais } from "@/utils/money";
 
 export type Goal = {
   id: number;
   nome: string;
-  atual: number;
-  alvo: number;
+  atual: Reais;
+  alvo: Reais;
 };
 
 type GoalsProgressProps = {

@@ -8,7 +8,7 @@ import {
 
 import Card from "./Card";
 import { COLORS } from "../../utils/ui";
-import { formatCurrency } from "../../utils/format";
+import { formatCurrency, Reais } from "@/utils/money";
 
 type Variant = "saldo" | "despesas" | "receita";
 
@@ -17,7 +17,7 @@ type SummaryCardProps = {
   iconAlt: string;
   variant: Variant;
   label: string;
-  value: number;
+  value: Reais;
 };
 
 const variantColor: Record<Variant, string> = {
