@@ -21,4 +21,3 @@ export const COLORS = {
   blue: '#1B5E7A',
   grid: "#e3e0b8",
 }
-

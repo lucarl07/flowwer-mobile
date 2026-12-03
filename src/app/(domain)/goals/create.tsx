@@ -1,17 +1,19 @@
-import { Text, View, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
 
-export default function Index() {
+import GoalForm from "../../../components/goals/GoalForm";
+import { useGoals } from "../../../components/goals/GoalsContext";
+
+export default function CreateGoal() {
+  const router = useRouter();
+  const { adicionar } = useGoals();
+
   return (
-    <View style={styles.container}>
-      <Text>Criar meta</Text>
-    </View>
+    <GoalForm
+      onSalvar={(dados: any) => {
+        adicionar(dados);
+        router.back();
+      }}
+      onCancelar={() => router.back()}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
