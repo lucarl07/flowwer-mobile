@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+<img width="1366" height="436" alt="image" src="https://github.com/user-attachments/assets/73826f6c-61de-40ae-b4f9-a1551ea48fed" />
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# **1. Introdução**
 
-## Get started
+A proposta é desenvolver uma plataforma mobile de organização financeira pessoal que permita aos usuários controlar suas receitas, despesas, contas e metas financeiras em um único lugar. O sistema deve apresentar as informações de maneira clara e intuitiva, ajudando o usuário a entender sua situação financeira e a planejar melhor o uso do dinheiro.
 
-1. Install dependencies
+# **2.Objetivo do Sistema**
 
-   ```bash
-   npm install
-   ```
+Criar uma plataforma mobile para que os usuários possam registrar movimentações financeiras, acompanhar seus gastos, organizar seus orçamentos mensais e estabelecer metas de economia.
 
-2. Start the app
+# **3. Público-alvo**
 
-   ```bash
-   npx expo start
-   ```
+- Pessoas que desejam organizar suas finanças pessoais.
+- Estudantes que precisam administrar uma renda limitada.
+- Pessoas que desejam economizar para alcançar objetivos específicos.
 
-In the output, you'll find options to open the app in a
+# **4. Requisitos Funcionais (RF)**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| ID | Requisito | Descrição |
+| --- | --- | --- |
+| RF01 | Cadastro de usuários | Permitir que novos usuários criem uma conta informando nome, e-mail e senha |
+| RF02 | Registro de receitas e despesas | Permitir cadastrar entradas e saídas de dinheiro, informando valor, data, categoria e descrição |
+| RF03 | Categorias de gastos | Permitir classificar despesas em categorias como alimentação, transporte, moradia, lazer, educação e saúde |
+| RF04 | Dashboard | Apresentar despesas, distribuição de gastos por categoria |
+| RF05 | Metas financeiras | Permitir criar objetivos financeiros, definindo valor desejado, prazo e acompanhamento do progresso |
+| RF06 | Edição e exclusão de registros | Permitir consultar, editar e excluir receitas, despesas, categorias e metas cadastradas |
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+# **5. Requisitos Não Funcionais (RNF)**
 
-## Get a fresh project
+| Código | Classificação | Requisito |
+| --- | --- | --- |
+| RNF01 | Segurança | Apenas usuários autenticados podem acessar as matérias e tarefas; |
+| RNF02 | Desempenho | A criação/edição de matérias e tarefas devem demorar no máximo 1 segundo; |
+| RNF03 | Disponibilidade | O sistema deve estar disponível a maior parte do tempo; |
+| RNF04 | Escalabilidade | O sistema deve suportar o aumento no número de matérias e tarefas, além do número de usuários; |
+| RNF05 | Manutenibilidade | O sistema deve permirtir alterações sem mudanças em todas as partes; |
+| RNF06 | Usabilidade | O usuário deve conseguir, facilmente, criar, editar e excluir matérias e tarefas em poucos passos. |
 
-When you're ready, run:
+# 5. Instruções para execução
 
-```bash
-npm run reset-project
-```
+# **6. Tecnologias**
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+**Frameworks:**
 
-### Other setup steps
+- Mobile: React Native com expo
+- Back-End: Spring Boot
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+**Controladores de versão**: Git e Github
 
-## Learn more
+**APIs:** (apenas a nossa)
 
-To learn more about developing your project with Expo, look at the following resources:
+**Ferramentas de design**: Canva
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+**Ferramentas de estilização**:
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# **7. Participação e Contribuintes:**
+| Integrante / Setor | Lígia Andreza - @ligiandrz | Bernardo James - @salsapunk | João Pedro da Silva - @jpedrooss | Luiz Carlos - @lucarl07 | Maria Eduarda - @madubr |
+|---|---|---|---|---|---|
+| **Web** | • UI/UX design;<br>• Páginas:<br>◦ Home (Landing Page)<br>◦ Login<br>◦ Cadastro <br>◦ Documentação geral<br>| Páginas:<br>• Início (Dashboard)<br>• Metas | Chamadas de API | • Config. do router<br>• Testes automatizados<br>• Suporte geral | Páginas:<br>• Categorias<br>• Movimentações |
+| **Mobile** | • Relatório final/Documentação<br>• (+ mesmo da web) | • Diagrama UML<br>• (+ mesmo da web) | • (mesmo da web) | • (mesmo da web)<br>• (- testes) | • (mesmo da web) |
+| **Back-end** | • Metas  • AporteMetas | • Swagger (Docs.) • Usuários • Recorrências | • Categorias | Movimentações | Banco de dados |
