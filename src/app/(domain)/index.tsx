@@ -1,39 +1,59 @@
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 
+const iconSaldo = require("../../../assets/icons/edicao/saldoatual.png");
+const iconDespesa = require("../../../assets/icons/edicao/despesas.png");
+const iconReceita = require("../../../assets/icons/edicao/receita.png");
+const imgFlower = require("../../../assets/images/flor.png");
+const imgFlowwerLogo = require("../../../assets/images/logoflor.png");
 
-
-import CategoryPieChart, { type CategoryDatum } from "../../components/dashboard/CategoryPieChart";
-import GoalsProgress, { type Goal } from "../../components/dashboard/GoalsProgress";
-import MonthlyLineChart, { type MonthlyDatum } from "../../components/dashboard/MonthlyLineChart";
+import CategoryPieChart, {
+  type CategoryDatum,
+} from "../../components/dashboard/CategoryPieChart";
+import GoalsProgress, {
+  type Goal,
+} from "../../components/dashboard/GoalsProgress";
+import MonthlyLineChart, {
+  type MonthlyDatum,
+} from "../../components/dashboard/MonthlyLineChart";
 import SummaryCard from "../../components/dashboard/SummaryCard";
-import { colors } from "../../utils/ui";
+import { COLORS } from "../../utils/ui";
 
-// dados de exemplo
+// pegar nome do usuário
 const userName = "Usuário";
 
-const summary = { balance: 750, expenses: 750, income: 1550 };
+const summary = { saldo: 750, despesas: 750, receita: 1550 };
 
+// pegar da api
 const monthlyData: MonthlyDatum[] = [
-  { month: "jan.", balance: 12, expense: 10, income: 8 },
-  { month: "fev.", balance: 14, expense: 12, income: 9 },
-  { month: "mar.", balance: 15, expense: 16, income: 13 },
-  { month: "abr.", balance: 18, expense: 17, income: 15 },
-  { month: "mai.", balance: 24, expense: 20, income: 16 },
+  { mes: "jan.", saldo: 12, despesa: 10, receita: 8 },
+  { mes: "fev.", saldo: 14, despesa: 12, receita: 9 },
+  { mes: "mar.", saldo: 15, despesa: 16, receita: 13 },
+  { mes: "abr.", saldo: 18, despesa: 17, receita: 15 },
+  { mes: "mai.", saldo: 24, despesa: 20, receita: 16 },
 ];
 
 const categoryData: CategoryDatum[] = [
-  { name: "Alimentação", value: 35.7, fill: "#ffb3ba" },
-  { name: "Transporte", value: 35.7, fill: "#bcdc84" },
-  { name: "Moradia", value: 21.4, fill: "#0f2e22" },
-  { name: "Lazer", value: 7.1, fill: "#f8f5d0" },
+  { nome: "Alimentação", valor: 35.7, cor: "#ffb3ba" },
+  { nome: "Transporte", valor: 35.7, cor: "#bcdc84" },
+  { nome: "Moradia", valor: 21.4, cor: "#0f2e22" },
+  { nome: "Lazer", valor: 7.1, cor: "#f8f5d0" },
 ];
 
-const goals: Goal[] = [{ id: 1, name: "Viagem", current: 100, target: 900 }];
+const goals: Goal[] = [{ id: 1, nome: "Viagem", atual: 100, alvo: 900 }];
 
-export default function Index() {
+export default function Dashboard() {
   return (
     <View style={styles.page}>
       <ScrollView contentContainerStyle={styles.content}>
+        <Image
+          source={imgFlower}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+          pointerEvents="none"
+          style={styles.imgFlower}
+          resizeMode="contain"
+        />
+
         <View style={styles.greeting}>
           <Text style={styles.greetingTitle}>Olá, {userName}!</Text>
           <Text style={styles.greetingSubtitle}>
@@ -43,25 +63,25 @@ export default function Index() {
 
         <View style={styles.summary}>
           <SummaryCard
-            icon={iconWallet}
+            icon={iconSaldo}
             iconAlt="Ícone de carteira"
-            variant="balance"
+            variant="saldo"
             label="Saldo atual"
-            value={summary.balance}
+            value={summary.saldo}
           />
           <SummaryCard
-            icon={iconArrowDown}
+            icon={iconDespesa}
             iconAlt="Ícone de seta para baixo"
-            variant="expenses"
+            variant="despesas"
             label="Despesas"
-            value={summary.expenses}
+            value={summary.despesas}
           />
           <SummaryCard
-            icon={iconArrowUp}
+            icon={iconReceita}
             iconAlt="Ícone de seta para cima"
-            variant="income"
+            variant="receita"
             label="Receita"
-            value={summary.income}
+            value={summary.receita}
           />
         </View>
 
@@ -71,52 +91,43 @@ export default function Index() {
 
         <View style={styles.logoWrapper}>
           <Image
-            source={imgFlowwerLogoPink}
+            source={imgFlowwerLogo}
             accessibilityLabel="Logo rosa do Flowwer"
             style={styles.logo}
             resizeMode="contain"
           />
         </View>
       </ScrollView>
-
-      {/* Flor acima dos cards, fixa no topo direito */}
-      <Image
-        source={imgFlowerTopRight}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-        pointerEvents="none"
-        style={styles.flowerTopRight}
-        resizeMode="contain"
-      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.greenDark },
+  page: { flex: 1, backgroundColor: COLORS.darkgreen },
   content: {
     gap: 20,
-    paddingTop: 96, // espaço para o header/status bar; ajuste ou use useSafeAreaInsets
+    paddingTop: 96,
     paddingHorizontal: 20,
     paddingBottom: 24,
   },
-  flowerTopRight: {
+  imgFlower: {
     position: "absolute",
-    top: 0,
-    right: 0,
-    width: 144,
-    height: 144,
-    zIndex: 2,
+    top: -18,
+    right: -180,
+    width: 344,
+    height: 344,
+    zIndex: 1,
+    transform: [{ rotate: "180deg" }],
   },
   greeting: { zIndex: 1 },
   greetingTitle: {
-    color: colors.cream,
+    color: COLORS.beige,
     fontSize: 32,
     fontWeight: "600",
     lineHeight: 35,
   },
   greetingSubtitle: {
-    color: colors.cream,
+    color: COLORS.beige,
     fontSize: 18,
     marginTop: 4,
     paddingRight: 100, // evita sobrepor a flor
