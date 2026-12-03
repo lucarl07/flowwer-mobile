@@ -1,8 +1,20 @@
-
 import { useFonts } from "expo-font";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, useWindowDimensions, View, } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import Svg, { Circle, Rect } from "react-native-svg";
 import { COLORS } from "../../utils/ui";
 
@@ -37,6 +49,7 @@ export default function Signup() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -147,7 +160,7 @@ export default function Signup() {
           width: bottomSize,
           height: bottomSize,
           left: (width - bottomSize) / 2,
-          top: height * 0.90,
+          bottom: -bottomSize * 0.7,
         }}
       />
 
@@ -242,8 +255,8 @@ export default function Signup() {
               onChangeText={setConfirmPassword}
               placeholder="confirm password"
               placeholderTextColor={DARKGREEN_35}
-              style={styles.input}
-              secureTextEntry={!showPassword}
+              style={[styles.input, { paddingRight: 8 }]}
+              secureTextEntry={!showConfirmPassword}
               autoCapitalize="none"
               autoCorrect={false}
               autoComplete="new-password"
@@ -252,6 +265,20 @@ export default function Signup() {
               onSubmitEditing={handleSignup}
               accessibilityLabel="Confirmar senha"
             />
+            <Pressable
+              onPress={() => setShowConfirmPassword((v) => !v)}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel={
+                showConfirmPassword
+                  ? "Ocultar confirmação de senha"
+                  : "Mostrar confirmação de senha"
+              }
+            >
+              <Text style={styles.toggleText}>
+                {showConfirmPassword ? "ocultar" : "mostrar"}
+              </Text>
+            </Pressable>
           </View>
 
           {error ? <Text style={styles.error}>{error}</Text> : null}
