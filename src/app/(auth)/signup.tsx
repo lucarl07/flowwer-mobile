@@ -147,7 +147,7 @@ export default function Signup() {
           width: bottomSize,
           height: bottomSize,
           left: (width - bottomSize) / 2,
-          bottom: -bottomSize * 0.55,
+          top: height * 0.90,
         }}
       />
 
@@ -177,7 +177,7 @@ export default function Signup() {
             <TextInput
               value={name}
               onChangeText={setName}
-              placeholder="username"
+              placeholder="name"
               placeholderTextColor={DARKGREEN_35}
               style={styles.input}
               autoCapitalize="words"
