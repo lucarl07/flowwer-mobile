@@ -6,14 +6,20 @@ import Svg, { Circle, Rect } from "react-native-svg";
 import { COLORS } from "../../utils/ui";
 
 const logo = require("../../../assets/images/logo.png");
-const flor = require("../../../assets/images/flor.png"); 
-const flores = require("../../../assets/images/flores.png"); 
+const flor = require("../../../assets/images/flor.png");
+const flores = require("../../../assets/images/flores.png");
 
 const DARKGREEN_35 = `${COLORS.darkgreen}59`;
 const DARKGREEN_60 = `${COLORS.darkgreen}99`;
 const BUENARD = "Buenard";
 const PLAYWRITE = "Playwrite";
 const TOP_ROTATION = 180;
+
+// validação de formato do email
+function isValidEmail(email: string) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
 
 export default function Login() {
   const router = useRouter();
@@ -36,8 +42,14 @@ export default function Login() {
     if (loading) return;
 
     const emailTrim = email.trim();
+
     if (!emailTrim || !password) {
       setError("Preencha email e senha.");
+      return;
+    }
+
+    if (!isValidEmail(emailTrim)) {
+      setError("Digite um e-mail válido.");
       return;
     }
 
@@ -45,7 +57,8 @@ export default function Login() {
     setLoading(true);
 
     try {
-      //  chamar a API 
+      // chamar a API
+    } catch {
       setError("Não foi possível entrar. Verifique seus dados e tente novamente.");
     } finally {
       setLoading(false);

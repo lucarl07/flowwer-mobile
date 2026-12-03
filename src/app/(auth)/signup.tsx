@@ -1,3 +1,4 @@
+
 import { useFonts } from "expo-font";
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
@@ -17,6 +18,11 @@ const PLAYWRITE = "Playwrite";
 const TOP_ROTATION = 180;
 const MIN_PASSWORD = 6;
 
+function isValidEmail(email: string) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
 export default function Signup() {
   const router = useRouter();
   const { width, height } = useWindowDimensions();
@@ -26,6 +32,7 @@ export default function Signup() {
     [PLAYWRITE]: require("../../../assets/fonts/Playwrite_DK_Loopet/PlaywriteDKLoopet.ttf"),
   });
 
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -38,16 +45,24 @@ export default function Signup() {
   async function handleSignup() {
     if (loading) return;
 
+    const nameTrim = name.trim();
     const emailTrim = email.trim();
 
-    if (!emailTrim || !password || !confirmPassword) {
+    if (!nameTrim || !emailTrim || !password || !confirmPassword) {
       setError("Preencha todos os campos.");
       return;
     }
+
+    if (!isValidEmail(emailTrim)) {
+      setError("Digite um e-mail válido.");
+      return;
+    }
+
     if (password.length < MIN_PASSWORD) {
       setError(`A senha precisa ter pelo menos ${MIN_PASSWORD} caracteres.`);
       return;
     }
+
     if (password !== confirmPassword) {
       setError("As senhas não são iguais.");
       return;
@@ -57,7 +72,7 @@ export default function Signup() {
     setLoading(true);
 
     try {
-      //chamar a API
+      // chamar a API
     } catch {
       setError("Não foi possível criar a conta. Tente novamente.");
     } finally {
@@ -89,7 +104,13 @@ export default function Signup() {
         style={styles.topBand}
         pointerEvents="none"
       >
-        <Rect x={0} y={0} width={width} height={scallopCy} fill={COLORS.darkgreen} />
+        <Rect
+          x={0}
+          y={0}
+          width={width}
+          height={scallopCy}
+          fill={COLORS.darkgreen}
+        />
         {Array.from({ length: scallopCount }).map((_, i) => (
           <Circle
             key={i}
@@ -130,7 +151,7 @@ export default function Signup() {
         }}
       />
 
-      {/* conteudo */}
+      {/* conteúdo */}
       <KeyboardAvoidingView
         style={StyleSheet.absoluteFill}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -151,7 +172,25 @@ export default function Signup() {
 
           <Text style={styles.title}>create your account</Text>
 
+          {/* nome de usuário */}
           <View style={[styles.inputBox, { width: inputWidth }]}>
+            <TextInput
+              value={name}
+              onChangeText={setName}
+              placeholder="username"
+              placeholderTextColor={DARKGREEN_35}
+              style={styles.input}
+              autoCapitalize="words"
+              autoCorrect={false}
+              autoComplete="name"
+              textContentType="name"
+              returnKeyType="next"
+              accessibilityLabel="Nome de usuário"
+            />
+          </View>
+
+          {/* email */}
+          <View style={[styles.inputBox, { width: inputWidth, marginTop: 20 }]}>
             <TextInput
               value={email}
               onChangeText={setEmail}
@@ -168,6 +207,7 @@ export default function Signup() {
             />
           </View>
 
+          {/* senha */}
           <View style={[styles.inputBox, { width: inputWidth, marginTop: 20 }]}>
             <TextInput
               value={password}
@@ -278,7 +318,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 24,
     backgroundColor: COLORS.beige,
-    // brilho/sombra suave em volta
     shadowColor: COLORS.darkgreen,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.18,
