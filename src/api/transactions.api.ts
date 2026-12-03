@@ -1,6 +1,6 @@
 // Listar e criar movimentações!
 
-import type { Centavos } from "~/utils/money";
+import type { Centavos } from "@/utils/money";
 import { apiFetch } from "./fetch";
 
 export interface Movimentacao {

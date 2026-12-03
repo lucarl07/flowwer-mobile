@@ -7,14 +7,10 @@ export async function apiFetch<T>(
 ): Promise<T> {
   // Pega o token de login salvo no navegador (se existir)
   const token = localStorage.getItem("flowwer_token");
-  const visualPreview =
-    import.meta.env.DEV &&
-    new URLSearchParams(window.location.search).has("visual");
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",
-    ...(visualPreview ? { "X-Flowwer-Visual-Preview": "1" } : {}),
-    ...(!visualPreview && token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
 
