@@ -16,7 +16,8 @@
         "backgroundImage": "./assets/images/flores.png",
         "foregroundImage": "./assets/images/logo.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.flowwer"
     },
     "web": {
       "output": "server",
@@ -34,7 +35,7 @@
       ],
       "expo-secure-store",
       [
-        "expo-font", 
+        "expo-font",
         {
           "fonts": [
             "./assets/fonts/Buenard/Buenard.ttf",
