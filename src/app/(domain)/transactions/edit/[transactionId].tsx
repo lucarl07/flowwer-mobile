@@ -1,17 +1,3 @@
-import { Text, View, StyleSheet } from "react-native";
-
-export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text>Editar categoria</Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+import { useLocalSearchParams } from "expo-router";
+import { TransactionForm } from "@/components/TransactionForm";
+export default function EditTransaction() { const { transactionId } = useLocalSearchParams<{ transactionId: string }>(); return <TransactionForm id={Number(transactionId)} />; }
