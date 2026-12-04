@@ -34,3 +34,17 @@ export function adicionarAporte(metaId: number, valor: number) {
     body: JSON.stringify({ valor }), // em centavos
   });
 }
+
+export function excluirMeta(metaId: number) {
+  return apiFetch<void>(`/metas/${metaId}`, { method: "DELETE" });
+}
+
+export function editarMeta(
+  metaId: number,
+  dados: { nome: string; valor_alvo: number },
+) {
+  return apiFetch<Meta>(`/metas/${metaId}`, {
+    method: "PUT",
+    body: JSON.stringify(dados),
+  });
+}
