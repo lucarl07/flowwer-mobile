@@ -1,4 +1,5 @@
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback } from "react";
 import {
   Alert,
   FlatList,
@@ -23,9 +24,24 @@ const formatar = (valor: number): string => {
 
 export default function GoalsIndex() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();  
 
-  const { data: metas = [], isLoading, isError, refetch } = useMetas();
+  const {
+    data: metas = [],
+    isLoading,
+    isRefetching,
+    isError,
+    error,
+    refetch,
+  } = useMetas();
+
+  // recarrega toda vez que a aba de metas ganha foco
+  useFocusEffect(
+    useCallback(() => {
+      void refetch();
+    }, [refetch]),
+  );
+
   const { mutate: excluir } = useExcluirMeta();
 
   const confirmarExclusao = (meta: Meta) =>
@@ -57,16 +73,20 @@ export default function GoalsIndex() {
 
         <FlatList
           data={metas}
-          refreshing={isLoading}
+          refreshing={isRefetching}
           onRefresh={refetch}
           keyExtractor={(m) => String(m.id)}
           contentContainerStyle={styles.lista}
           ListEmptyComponent={
-             <Text style={styles.vazio}>
-              {isError
-                ? "Não foi possível carregar suas metas. Puxe para tentar de novo."
-                : "Nenhuma meta cadastrada. Toque em “+ Nova meta” para começar."}
-            </Text>
+            isLoading ? (
+              <Text style={styles.vazio}>Carregando...</Text>
+            ) : (
+              <Text style={styles.vazio}>
+                {isError
+                  ? `Erro ao carregar: ${error.message}`
+                  : "Nenhuma meta cadastrada. Toque em “+ Nova meta” para começar."}
+              </Text>
+            )
           }
           renderItem={({ item: meta }) => {
             const percentual = 
