@@ -1,9 +1,16 @@
-import { useFonts } from "expo-font";
-import { Link, useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, useWindowDimensions, View, } from "react-native";
+import { Link, useRouter } from "expo-router";
+import { useFonts } from "expo-font";
+import { useMutation } from "@tanstack/react-query";
 import Svg, { Circle, Rect } from "react-native-svg";
+import { 
+  ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, Pressable, 
+  ScrollView, StatusBar, StyleSheet, Text, TextInput, 
+  useWindowDimensions, View, 
+} from "react-native";
+
 import { COLORS } from "../../utils/ui";
+import { cadastrarUsuario } from "@/api/auth.api";
 
 const logo = require("../../../assets/images/logo.png");
 const flor = require("../../../assets/images/flor.png");
@@ -23,7 +30,7 @@ function isValidEmail(email: string) {
 }
 
 export default function Signup() {
-  const router = useRouter();
+  const router = useRouter()
   const { width, height } = useWindowDimensions();
 
   const [fontsLoaded] = useFonts({
@@ -37,16 +44,36 @@ export default function Signup() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const signupMutation = useMutation({
+    mutationFn: cadastrarUsuario,
+    onSuccess: () => {
+      Alert.alert("Conta criada!", "Agora é só entrar com seu e-mail e senha.")
+      router.replace("/login")
+    },
+    onError: () => {
+      Alert.alert("Conta não criada", "Algum erro no servidor ocorreu ao criar a conta. Tente novamente mais tarde.")
+    }
+  });
+
+  const loading = signupMutation.isPending;
+
+  const mensagemErro =
+    error ||
+    (signupMutation.error instanceof TypeError
+      ? "Não foi possível conectar ao servidor."
+      : signupMutation.error?.message
+    );
 
   if (!fontsLoaded) return null;
 
-  async function handleSignup() {
+  function handleSignup() {
     if (loading) return;
 
     const nameTrim = name.trim();
     const emailTrim = email.trim();
+    signupMutation.reset(); // limpa o erro da tentativa anterior
 
     if (!nameTrim || !emailTrim || !password || !confirmPassword) {
       setError("Preencha todos os campos.");
@@ -69,15 +96,7 @@ export default function Signup() {
     }
 
     setError("");
-    setLoading(true);
-
-    try {
-      // chamar a API
-    } catch {
-      setError("Não foi possível criar a conta. Tente novamente.");
-    } finally {
-      setLoading(false);
-    }
+    signupMutation.mutate({ nome: nameTrim, email: emailTrim, senha: password });
   }
 
   // moldura ondulada do topo
@@ -268,7 +287,7 @@ export default function Signup() {
             </Pressable>
           </View>
 
-          {error ? <Text style={styles.error}>{error}</Text> : null}
+          {mensagemErro ? <Text style={styles.error}>{mensagemErro}</Text> : null}
 
           {/* sign up */}
           <Pressable
@@ -276,7 +295,7 @@ export default function Signup() {
             disabled={loading}
             style={({ pressed }) => [
               styles.button,
-              { marginTop: error ? 16 : 28 },
+              { marginTop: mensagemErro ? 16 : 28 },
               pressed && { opacity: 0.85, transform: [{ scale: 0.98 }] },
             ]}
             accessibilityRole="button"
