@@ -33,7 +33,7 @@ import { COLORS } from "../../utils/ui";
 const userName = "Usuário";
 
 // cores das fatias (a API não manda cor)
-const CORES = ["#ffb3ba", "#bcdc84", "#0f2e22", "#f8f5d0"];
+const CORES = [COLORS.pink, COLORS.lightgreen, COLORS.darkgreen, COLORS.beige];
 
 export default function Dashboard() {
   const { data: resumo, isLoading, isError, refetch } = useDashboard();
