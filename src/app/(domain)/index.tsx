@@ -1,4 +1,12 @@
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 const iconSaldo = require("../../../assets/icons/edicao/saldoatual.png");
 const iconDespesa = require("../../../assets/icons/edicao/despesas.png");
@@ -16,32 +24,68 @@ import MonthlyLineChart, {
   type MonthlyDatum,
 } from "../../components/dashboard/MonthlyLineChart";
 import SummaryCard from "../../components/dashboard/SummaryCard";
+import { useDashboard } from "../../hooks/useDashboard";
+import { useMetas } from "../../hooks/useMetas";
+import { toReais } from "../../utils/money";
 import { COLORS } from "../../utils/ui";
 
-// pegar nome do usuário
+// pegar nome do usuário (migrar junto com o login)
 const userName = "Usuário";
 
-const summary = { saldo: 750, despesas: 750, receita: 1550 };
-
-// pegar da api
-const monthlyData: MonthlyDatum[] = [
-  { mes: "jan.", saldo: 12, despesa: 10, receita: 8 },
-  { mes: "fev.", saldo: 14, despesa: 12, receita: 9 },
-  { mes: "mar.", saldo: 15, despesa: 16, receita: 13 },
-  { mes: "abr.", saldo: 18, despesa: 17, receita: 15 },
-  { mes: "mai.", saldo: 24, despesa: 20, receita: 16 },
-];
-
-const categoryData: CategoryDatum[] = [
-  { nome: "Alimentação", valor: 35.7, cor: "#ffb3ba" },
-  { nome: "Transporte", valor: 35.7, cor: "#bcdc84" },
-  { nome: "Moradia", valor: 21.4, cor: "#0f2e22" },
-  { nome: "Lazer", valor: 7.1, cor: "#f8f5d0" },
-];
-
-const goals: Goal[] = [{ id: 1, nome: "Viagem", atual: 100, alvo: 900 }];
+// cores das fatias (a API não manda cor)
+const CORES = ["#ffb3ba", "#bcdc84", "#0f2e22", "#f8f5d0"];
 
 export default function Dashboard() {
+  const { data: resumo, isLoading, isError, refetch } = useDashboard();
+  const { data: metas = [] } = useMetas();
+
+  if (isLoading) {
+    return (
+      <View style={[styles.page, styles.centro]}>
+        <ActivityIndicator color={COLORS.beige} />
+      </View>
+    );
+  }
+
+  if (isError || !resumo) {
+    return (
+      <View style={[styles.page, styles.centro]}>
+        <Text style={styles.erroTxt}>Não foi possível carregar o resumo.</Text>
+        <Pressable style={styles.btnRetry} onPress={() => refetch()}>
+          <Text style={styles.btnRetryTxt}>Tentar de novo</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  const summary = {
+    saldo: toReais(resumo.saldoAtual),
+    despesas: toReais(resumo.totalDespesas),
+    receita: toReais(resumo.totalReceitas),
+  };
+
+  const monthlyData: MonthlyDatum[] = resumo.evolucaoMensal.map((e) => ({
+    mes: e.mes,
+    saldo: e.saldo,
+    despesa: e.despesa,
+    receita: e.receita,
+  }));
+
+  const categoryData: CategoryDatum[] = resumo.gastosPorCategoria.map(
+    (g, i) => ({
+      nome: g.categoria,
+      valor: g.percentual,
+      cor: CORES[i % CORES.length],
+    }),
+  );
+
+  const goals: Goal[] = metas.map((m) => ({
+    id: m.id,
+    nome: m.nome,
+    atual: toReais(m.valorAtual),
+    alvo: toReais(m.valorTotal),
+  }));
+
   return (
     <View style={styles.page}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -135,4 +179,15 @@ const styles = StyleSheet.create({
   summary: { gap: 20, zIndex: 1 },
   logoWrapper: { alignItems: "center", justifyContent: "center" },
   logo: { height: 112, width: "100%" },
+
+  // novos (carregando e erro)
+  centro: { alignItems: "center", justifyContent: "center", gap: 12 },
+  erroTxt: { color: COLORS.beige, fontSize: 16 },
+  btnRetry: {
+    backgroundColor: COLORS.pink,
+    borderRadius: 999,
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+  },
+  btnRetryTxt: { fontSize: 14, color: COLORS.darkgreen },
 });

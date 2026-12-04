@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { DASHBOARD_KEY } from "./useDashboard";
 
 import {
-    adicionarAporte,
-    buscarMetas,
-    criarMeta,
-    editarMeta,
-    excluirMeta,
+  adicionarAporte,
+  buscarMetas,
+  criarMeta,
+  editarMeta,
+  excluirMeta,
 } from "../api/goals.api";
 
 export type Meta = {
@@ -37,7 +38,10 @@ export function useCriarMeta() {
   return useMutation({
     mutationFn: (p: { nome: string; valorTotal: number }) =>
       criarMeta({ nome: p.nome, valor_alvo: Math.round(p.valorTotal * 100) }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: METAS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: METAS_KEY });
+      queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY });
+    },
   });
 }
 
@@ -49,7 +53,10 @@ export function useEditarMeta() {
         nome: p.nome,
         valor_alvo: Math.round(p.valorTotal * 100),
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: METAS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: METAS_KEY });
+      queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY });
+    },
   });
 }
 
@@ -57,7 +64,10 @@ export function useExcluirMeta() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => excluirMeta(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: METAS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: METAS_KEY });
+      queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY });
+    },
   });
 }
 
@@ -66,6 +76,9 @@ export function useAdicionarAporte() {
   return useMutation({
     mutationFn: (p: { metaId: number; valor: number }) =>
       adicionarAporte(p.metaId, Math.round(p.valor * 100)),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: METAS_KEY }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: METAS_KEY });
+      queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY });
+    },
   });
 }
