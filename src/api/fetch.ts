@@ -1,5 +1,5 @@
 // O mensageiro central que usa fetch e envia o token!
-const API_URL = "http://localhost:8080/api"; // ATENÇÃO! mudar para o banco hospedado!
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export async function apiFetch<T>(
   endpoint: string,
