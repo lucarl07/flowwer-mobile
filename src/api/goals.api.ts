@@ -5,23 +5,25 @@ import { apiFetch } from "./fetch";
 export interface Aporte {
   id: number;
   valor: number; // em centavos
-  data_aporte: string;
+  dataAporte: string;
 }
 
 export interface Meta {
   id: number;
   nome: string;
-  valor_alvo: number; // em centavos
-  valor_atual?: number; // soma dos aportes vinda do back-end
-  data_limite?: string;
+  valorAlvo: number; // em centavos
+  valorAtual?: number; // soma dos aportes vinda do back-end
+  dataLimite?: string;
   aportes?: Aporte[];
 }
 
-export function buscarMetas() {
-  return apiFetch<Meta[]>("/metas");
+export async function buscarMetas() {
+  const pagina = await apiFetch<Meta[]>("/metas");
+  return pagina.content
 }
 
-export function criarMeta(dados: { nome: string; valor_alvo: number }) {
+export function criarMeta(dados: { nome: string; valorAlvo: number }) {
+  console.log(dados)
   return apiFetch<Meta>("/metas", {
     method: "POST",
     body: JSON.stringify(dados),
@@ -41,7 +43,7 @@ export function excluirMeta(metaId: number) {
 
 export function editarMeta(
   metaId: number,
-  dados: { nome: string; valor_alvo: number },
+  dados: { nome: string; valorAlvo: number },
 ) {
   return apiFetch<Meta>(`/metas/${metaId}`, {
     method: "PUT",

@@ -19,6 +19,16 @@ export async function apiFetch<T>(
     headers,
   });
 
+  // TEMPORÁRIO: apagar depois de descobrir o problema
+  const copia = response.clone();
+  console.log(
+    "RESPOSTA:",
+    endpoint,
+    response.status,
+    response.headers.get("content-type"),
+    (await copia.text()).slice(0, 300),
+  );
+
   if (!response.ok) {
   const errorData = await response.json().catch(() => ({}));
   console.log("ERRO API:", response.status, endpoint, errorData);

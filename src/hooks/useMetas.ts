@@ -27,8 +27,8 @@ export function useMetas() {
       lista.map((m) => ({
         id: m.id,
         nome: m.nome,
-        valorTotal: m.valor_alvo / 100,
-        valorAtual: (m.valor_atual ?? 0) / 100,
+        valorTotal: m.valorAlvo / 100,
+        valorAtual: (m.valorAtual ?? 0) / 100,
       })),
   });
 }
@@ -37,8 +37,9 @@ export function useCriarMeta() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (p: { nome: string; valorTotal: number }) =>
-      criarMeta({ nome: p.nome, valor_alvo: Math.round(p.valorTotal * 100) }),
+      criarMeta({ nome: p.nome, valorAlvo: Math.round(p.valorTotal * 100) }),
     onSuccess: () => {
+      console.log('funfou')
       queryClient.invalidateQueries({ queryKey: METAS_KEY });
       queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY });
     },
@@ -51,7 +52,7 @@ export function useEditarMeta() {
     mutationFn: (p: { id: number; nome: string; valorTotal: number }) =>
       editarMeta(p.id, {
         nome: p.nome,
-        valor_alvo: Math.round(p.valorTotal * 100),
+        valorAlvo: Math.round(p.valorTotal * 100),
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: METAS_KEY });
