@@ -25,8 +25,12 @@ export default function CreateGoal() {
           }
 
           router.back();
-        } catch {
-          Alert.alert("Erro", "Não foi possível criar a meta. Tente novamente.");
+        } catch (e) {
+          console.log("ERRO AO CRIAR META:", e);
+          Alert.alert(
+            "Erro",
+            e instanceof Error ? e.message : "Erro desconhecido",
+          );
         }
       }}
       onCancelar={() => router.back()}
