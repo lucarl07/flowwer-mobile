@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useGoals, type Meta } from "../../../components/goals/GoalsContext";
+import { useExcluirMeta, useMetas, type Meta } from "../../../hooks/useMetas";
 import { COLORS } from "../../../utils/ui";
 
 const iconEditar = require("../../../../assets/icons/edicao/editar.png");
@@ -24,7 +24,9 @@ const formatar = (valor: number): string => {
 export default function GoalsIndex() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { metas, excluir } = useGoals();
+
+  const { data: metas = [], isLoading, isError, refetch } = useMetas();
+  const { mutate: excluir } = useExcluirMeta();
 
   const confirmarExclusao = (meta: Meta) =>
     Alert.alert("Excluir meta", `Deseja excluir a meta "${meta.nome}"?`, [
@@ -32,7 +34,11 @@ export default function GoalsIndex() {
       {
         text: "Excluir",
         style: "destructive",
-        onPress: () => excluir(meta.id),
+        onPress: () =>
+          excluir(meta.id, {
+            onError: () =>
+              Alert.alert("Erro", "Não foi possível excluir a meta."),
+          }),
       },
     ]);
 
@@ -51,18 +57,22 @@ export default function GoalsIndex() {
 
         <FlatList
           data={metas}
+          refreshing={isLoading}
+          onRefresh={refetch}
           keyExtractor={(m) => String(m.id)}
           contentContainerStyle={styles.lista}
           ListEmptyComponent={
-            <Text style={styles.vazio}>
-              Nenhuma meta cadastrada. Toque em “+ Nova meta” para começar.
+             <Text style={styles.vazio}>
+              {isError
+                ? "Não foi possível carregar suas metas. Puxe para tentar de novo."
+                : "Nenhuma meta cadastrada. Toque em “+ Nova meta” para começar."}
             </Text>
           }
           renderItem={({ item: meta }) => {
-            const percentual = Math.min(
-              100,
-              (meta.valorAtual / meta.valorTotal) * 100,
-            );
+            const percentual = 
+              meta.valorTotal > 0
+                ? Math.min(100, (meta.valorAtual / meta.valorTotal) * 100)
+                : 0;
 
             return (
               <View style={styles.meta}>

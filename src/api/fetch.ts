@@ -1,12 +1,14 @@
 // O mensageiro central que usa fetch e envia o token!
-const API_URL = "http://localhost:8080/api"; // ATENÇÃO! mudar para o banco hospedado!
+import * as SecureStore from "expo-secure-store";
+
+const API_URL = "http://10.0.2.2:8080/api"; // ATENÇÃO! mudar para o banco hospedado!
 
 export async function apiFetch<T>(
   endpoint: string,
   options: RequestInit = {},
 ): Promise<T> {
   // Pega o token de login salvo no navegador (se existir)
-  const token = localStorage.getItem("flowwer_token");
+  const token = await SecureStore.getItemAsync("flowwer_token"); // agora é async
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",

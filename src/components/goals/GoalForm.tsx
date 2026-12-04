@@ -11,12 +11,17 @@ import {
 } from "react-native";
 
 import { COLORS } from "../../utils/ui";
-import type { MetaDados } from "./GoalsContext";
 
 export type MetaForm = {
   nome: string;
   valorAtual: string;
   valorTotal: string;
+};
+
+export type MetaDados = {
+  nome: string;
+  valorAtual: number;
+  valorTotal: number;
 };
 
 const formatar = (valor: number): string => {
