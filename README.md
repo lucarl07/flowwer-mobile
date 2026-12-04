@@ -148,8 +148,6 @@ docs/             # Documentação dos contratos da API
 
 **Ferramentas de design**: Canva
 
-**Ferramentas de estilização**: NativeWind (Tailwind CSS)
-
 # **8. Participação e Contribuintes:**
 | Integrante / Setor | Lígia Andreza - @ligiandrz | Bernardo James - @salsapunk | João Pedro da Silva - @jpedrooss | Luiz Carlos - @lucarl07 | Maria Eduarda - @madubr |
 |---|---|---|---|---|---|
