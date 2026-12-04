@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 
 export default function CategoriesLayout() {
   return (
-    <Stack>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen 
         name="index" 
         options={{
@@ -12,13 +12,13 @@ export default function CategoriesLayout() {
       <Stack.Screen 
         name="create" 
         options={{
-          title: "Criar categoria", 
+          title: "Criar categoria", headerShown: false,
         }} 
       />
       <Stack.Screen 
         name="edit/[categoryId]" 
         options={{
-          title: "Editar categoria", 
+          title: "Editar categoria", headerShown: false,
         }} 
       />
     </Stack>
