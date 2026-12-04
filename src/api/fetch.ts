@@ -20,9 +20,12 @@ export async function apiFetch<T>(
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || "Erro ao comunicar com o servidor");
-  }
+  const errorData = await response.json().catch(() => ({}));
+  console.log("ERRO API:", response.status, endpoint, errorData);
+  throw new Error(
+    errorData.message || `Erro ${response.status} ao comunicar com o servidor`,
+  );
+}
 
   if (response.status === 401 && token) {
     await clearToken();
