@@ -6,6 +6,7 @@ import { apiFetch } from "./fetch";
 export interface Movimentacao {
   id: number;
   categoriaId: number;
+  tagId: number | null;
   tipo: "ENTRADA" | "SAIDA";
   descricao: string | null;
   valor: Centavos; // vem em centavos do banco
@@ -44,6 +45,7 @@ export interface RetornoMovimentacoes {
 
 export interface NovaMovimentacaoDados {
   categoriaId: number;
+  tagId: number | null;
   tipo: "ENTRADA" | "SAIDA";
   descricao: string | null;
   valor: Centavos; // enviar em centavos (ex: R$ 200,00 -> 20000)
@@ -79,21 +81,39 @@ export async function criarMovimentacao(dados: NovaMovimentacaoDados) {
   });
 }
 
-export const atualizarMovimentacao = (id: number, data: NovaMovimentacaoDados) => {
-  apiFetch<Movimentacao>(`/movimentacoes/${id}`, { 
+export const atualizarMovimentacao = (
+  id: number,
+  data: NovaMovimentacaoDados,
+) => {
+  return apiFetch<Movimentacao>(`/movimentacoes/${id}`, {
     method: "PUT",
-    body: JSON.stringify(data)
+    body: JSON.stringify(data),
   });
-}
+};
 
 export const excluirMovimentacao = (id: number) => {
   return apiFetch<void>(`/movimentacoes/${id}`, { method: "DELETE" });
-}
+};
 
 export async function buscarSaldo() {
-  return apiFetch<Saldo>("/movimentacoes/saldo")
+  return apiFetch<Saldo>("/movimentacoes/saldo");
 }
 
-export async function buscarEvolucaoSaldo(meses = 6): Promise<EvolucaoMensal[]> {
-  return apiFetch<EvolucaoMensal[]>(`/movimentacoes/evolucao-saldo?meses=${meses}`)
+export async function buscarEvolucaoSaldo(
+  meses = 6,
+): Promise<EvolucaoMensal[]> {
+  return apiFetch<EvolucaoMensal[]>(
+    `/movimentacoes/evolucao-saldo?meses=${meses}`,
+  );
+}
+
+export async function buscarTodasMovimentacoes(): Promise<Movimentacao[]> {
+  const todas: Movimentacao[] = [];
+  let pagina = 0;
+  while (true) {
+    const resposta = await buscarMovimentacoes(pagina);
+    todas.push(...resposta.content);
+    if (resposta.last || resposta.totalPages <= pagina + 1) return todas;
+    pagina += 1;
+  }
 }
