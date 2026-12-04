@@ -1,12 +1,12 @@
-// O mensageiro central que usa fetch e envia o token!
+import { getToken } from "./token";
+
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export async function apiFetch<T>(
   endpoint: string,
-  options: RequestInit = {},
+  options: RequestInit = {}
 ): Promise<T> {
-  // Pega o token de login salvo no navegador (se existir)
-  const token = localStorage.getItem("flowwer_token");
+  const token = await getToken();
 
   const headers: HeadersInit = {
     "Content-Type": "application/json",
