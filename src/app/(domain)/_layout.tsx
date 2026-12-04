@@ -1,100 +1,43 @@
-import { Tabs, usePathname } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import {
-  FlowwerTabBackground,
-  FlowwerTabIcon,
-} from "@/components/FlowwerTabBar";
+import { Tabs } from "expo-router";
+import { Image } from "react-native";
+import FlowwerTabBar from "@/components/ui/FlowwerTabBar";
+import { ICONS } from "@/utils/ui";
+
+const icon = (source: number) =>
+  function TabIcon({ size }: { size: number }) {
+    return (
+      <Image
+        source={source}
+        resizeMode="contain"
+        style={{ width: size, height: size }}
+      />
+    );
+  };
 
 export default function DomainLayout() {
-  const pathname = usePathname();
-  const insets = useSafeAreaInsets();
-  const flowwerBar =
-    pathname === "/transactions" ||
-    pathname.startsWith("/transactions/") ||
-    pathname === "/categories" ||
-    pathname.startsWith("/categories/");
   return (
     <Tabs
-      screenOptions={
-        flowwerBar
-          ? {
-              headerShown: false,
-              tabBarShowLabel: false,
-              tabBarStyle: {
-                height: 66 + insets.bottom,
-                paddingTop: 4,
-                backgroundColor: "transparent",
-                borderTopWidth: 0,
-                elevation: 0,
-              },
-              tabBarBackground: () => <FlowwerTabBackground />,
-            }
-          : { headerShown: false }
-      }
+      tabBar={(props) => <FlowwerTabBar {...props} />}
+      screenOptions={{ headerShown: false }}
     >
       <Tabs.Screen
         name="index"
-        options={{
-          title: "Início",
-          ...(flowwerBar
-            ? {
-                tabBarIcon: ({ focused }) => (
-                  <FlowwerTabIcon
-                    focused={focused}
-                    source={require("../../../assets/icons/barrafixa/home.png")}
-                  />
-                ),
-              }
-            : {}),
-        }}
+        options={{ title: "Visão Geral", tabBarIcon: icon(ICONS.home) }}
       />
       <Tabs.Screen
         name="transactions"
         options={{
           title: "Movimentações",
-          ...(flowwerBar
-            ? {
-                tabBarIcon: ({ focused }) => (
-                  <FlowwerTabIcon
-                    focused={focused}
-                    source={require("../../../assets/icons/barrafixa/movimentacoes.png")}
-                  />
-                ),
-              }
-            : {}),
+          tabBarIcon: icon(ICONS.movimentacoes),
         }}
       />
       <Tabs.Screen
         name="categories"
-        options={{
-          title: "Categorias",
-          ...(flowwerBar
-            ? {
-                tabBarIcon: ({ focused }) => (
-                  <FlowwerTabIcon
-                    focused={focused}
-                    source={require("../../../assets/icons/barrafixa/categorias.png")}
-                  />
-                ),
-              }
-            : {}),
-        }}
+        options={{ title: "Categorias", tabBarIcon: icon(ICONS.categorias) }}
       />
       <Tabs.Screen
         name="goals"
-        options={{
-          title: "Metas",
-          ...(flowwerBar
-            ? {
-                tabBarIcon: ({ focused }) => (
-                  <FlowwerTabIcon
-                    focused={focused}
-                    source={require("../../../assets/icons/barrafixa/metas.png")}
-                  />
-                ),
-              }
-            : {}),
-        }}
+        options={{ title: "Metas", tabBarIcon: icon(ICONS.metas) }}
       />
     </Tabs>
   );
