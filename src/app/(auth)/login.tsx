@@ -4,6 +4,9 @@ import { useState } from "react";
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, useWindowDimensions, View, } from "react-native";
 import Svg, { Circle, Rect } from "react-native-svg";
 import { COLORS } from "../../utils/ui";
+import { useMutation } from "@tanstack/react-query";
+import { fazerLogin, LoginDados } from "@/api/auth.api";
+import { saveToken } from "@/api/token";
 
 const logo = require("../../../assets/images/logo.png");
 const flor = require("../../../assets/images/flor.png");
@@ -22,7 +25,6 @@ function isValidEmail(email: string) {
 }
 
 export default function Login() {
-  const router = useRouter();
   const { width, height } = useWindowDimensions();
 
   const [fontsLoaded] = useFonts({
@@ -33,15 +35,28 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const loginMutation = useMutation({
+    mutationFn: fazerLogin,
+    onSuccess: ({ token }) => saveToken(token),
+  })
+
+  const loading = loginMutation.isPending
+
+  const mensagemErro = error || 
+    (loginMutation.error instanceof TypeError
+      ? "Não foi possível conectar ao servidor."
+      : loginMutation.error?.message
+    );
 
   if (!fontsLoaded) return null;
 
-  async function handleLogin() {
+  function handleLogin() {
     if (loading) return;
 
     const emailTrim = email.trim();
+    loginMutation.reset(); // limpa o erro da tentativa anterior
 
     if (!emailTrim || !password) {
       setError("Preencha email e senha.");
@@ -54,15 +69,7 @@ export default function Login() {
     }
 
     setError("");
-    setLoading(true);
-
-    try {
-      // chamar a API
-    } catch {
-      setError("Não foi possível entrar. Verifique seus dados e tente novamente.");
-    } finally {
-      setLoading(false);
-    }
+    loginMutation.mutate({ email: emailTrim, senha: password });
   }
 
   // moldura ondulada do topo
@@ -198,7 +205,7 @@ export default function Login() {
             </Pressable>
           </View>
 
-          {error ? <Text style={styles.error}>{error}</Text> : null}
+          {mensagemErro && <Text style={styles.error}>{mensagemErro}</Text>}
 
           {/* botão login */}
           <Pressable
@@ -206,7 +213,7 @@ export default function Login() {
             disabled={loading}
             style={({ pressed }) => [
               styles.button,
-              { marginTop: error ? 16 : 28 },
+              { marginTop: mensagemErro ? 16 : 28 },
               pressed && { opacity: 0.85, transform: [{ scale: 0.98 }] },
             ]}
             accessibilityRole="button"
