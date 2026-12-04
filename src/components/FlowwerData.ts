@@ -23,6 +23,9 @@ export function useFlowwerData() {
     queryKey: ["perfil"],
     queryFn: () => apiFetch<{ nome: string }>("/usuarios/me"),
     retry: false,
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: "always",
   });
   return { transactions, categories, profile };
 }

@@ -21,6 +21,7 @@ import {
 import { errorText, money, useFlowwerData } from "./FlowwerData";
 import { buscarTodasMovimentacoes } from "@/api/transactions.api";
 import { categoryTotals } from "@/utils/categoryTotals";
+import { ProfileGreeting } from "./ProfileGreeting";
 
 export function CategoryList() {
   const router = useRouter();
@@ -38,9 +39,7 @@ export function CategoryList() {
   const totals = categoryTotals(transactions.data ?? [], month);
   return (
     <Shell>
-      <Text style={styles.title}>
-        Olá{profile.data?.nome ? `, ${profile.data.nome}` : ""}!
-      </Text>
+      <ProfileGreeting profile={profile} />
       <View style={{ alignItems: "center", marginBottom: 22 }}>
         <Action
           title="+ Nova categoria"

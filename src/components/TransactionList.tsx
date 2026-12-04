@@ -15,6 +15,7 @@ import {
 } from "./FlowwerUI";
 import { errorText, money, useFlowwerData } from "./FlowwerData";
 import { refreshTransactions } from "@/utils/transactionsCache";
+import { ProfileGreeting } from "./ProfileGreeting";
 
 export function TransactionList() {
   const router = useRouter();
@@ -83,9 +84,7 @@ export function TransactionList() {
     ]);
   return (
     <Shell>
-      <Text style={styles.title}>
-        Olá{profile.data?.nome ? `, ${profile.data.nome}` : ""}!
-      </Text>
+      <ProfileGreeting profile={profile} />
       {transactions.isPending || categories.isPending ? (
         <Message message="Carregando movimentações..." />
       ) : transactions.error || categories.error ? (
