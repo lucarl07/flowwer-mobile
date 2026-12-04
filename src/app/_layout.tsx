@@ -1,11 +1,25 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { SplashScreen, Stack } from "expo-router";
 
 import queryClient from "@/api/client";
-import { useIsAuthenticated } from "@/api/token";
+import { getToken, useAuthStatus } from "@/api/token";
+import { useEffect } from "react";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const isUserAuthenticated = useIsAuthenticated();
+  const status = useAuthStatus()
+  const isUserAuthenticated = status === "signedIn";
+
+  useEffect(() => {
+    getToken();
+  }, []);
+
+  useEffect(() => {
+    if (status !== "loading") SplashScreen.hide();
+  }, [status]);
+
+  if (status === "loading") return null;
 
   return (
     <QueryClientProvider client={queryClient}>

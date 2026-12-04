@@ -5,7 +5,7 @@ import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, Sc
 import Svg, { Circle, Rect } from "react-native-svg";
 import { COLORS } from "../../utils/ui";
 import { useMutation } from "@tanstack/react-query";
-import { fazerLogin, LoginDados } from "@/api/auth.api";
+import { fazerLogin } from "@/api/auth.api";
 import { saveToken } from "@/api/token";
 
 const logo = require("../../../assets/images/logo.png");
