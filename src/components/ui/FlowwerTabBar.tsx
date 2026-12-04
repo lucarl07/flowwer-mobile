@@ -1,5 +1,5 @@
 import type { Href } from 'expo-router'
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs'
+import type { BottomTabBarProps } from 'expo-router/js-tabs'
 
 import { useRouter } from 'expo-router'
 import { Pressable, View } from 'react-native'
@@ -49,4 +49,3 @@ export default function FlowwerTabBar({ state, descriptors }: BottomTabBarProps)
     </View>
   )
 }
-
